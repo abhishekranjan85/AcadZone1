@@ -1,0 +1,98 @@
+<div class="heading">
+  <h2>Welcome To AcadZone</h2>
+</div>
+
+<div class="login-container">
+  <div class="card">
+
+    <!-- GENERAL MESSAGE BOX -->
+    <div *ngIf="errors.general" class="error-box">{{ errors.general }}</div>
+
+    <!-- REGISTER FORM -->
+    <form *ngIf="activeForm === 'register'">
+      <h2>REGISTER</h2>
+
+      <div class="form-group">
+        <input type="text" name="name" [(ngModel)]="registerObj.name" placeholder="Name">
+        <div class="error" *ngIf="errors.name">{{ errors.name }}</div>
+      </div>
+
+      <div class="form-group">
+        <input type="email" name="email" [(ngModel)]="registerObj.email" placeholder="Email">
+        <div class="error" *ngIf="errors.email">{{ errors.email }}</div>
+      </div>
+
+      <div class="form-group">
+        <input type="password" name="password" [(ngModel)]="registerObj.password" placeholder="Password">
+        <div class="error" *ngIf="errors.password">{{ errors.password }}</div>
+      </div>
+
+      <div class="form-group">
+        <select [(ngModel)]="registerObj.role" name="Role">
+          <option value="student">Student</option>
+          <option value="teacher">Teacher</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+
+      <button type="button" (click)="registerForm()">Register</button>
+      <p class="switch-text" (click)="toggleForm('login')">Already have an account? <span class="highlighted">LOGIN</span></p>
+    </form>
+
+    <!-- LOGIN FORM -->
+    <form *ngIf="activeForm === 'login'">
+      <h2>LOGIN</h2>
+
+      <div class="form-group">
+        <input type="email" name="email" [(ngModel)]="loginObj.email" placeholder="Email">
+      </div>
+
+      <div class="form-group">
+        <input type="password" name="password" [(ngModel)]="loginObj.password" placeholder="Password">
+      </div>
+
+      <div class="form-group">
+        <select [(ngModel)]="loginObj.role" name="role">
+          <option value="student">Student</option>
+          <option value="teacher">Teacher</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+
+      <button type="button" (click)="loginForm()">Login</button>
+      <p class="forgot" (click)="toggleForm('forgot')">Forgot Password?</p>
+      <p class="switch-text" (click)="toggleForm('register')">Don't have an account? <span class="highlighted">REGISTER</span></p>
+    </form>
+
+    <!-- FORGOT PASSWORD FORM -->
+    <form *ngIf="activeForm === 'forgot'">
+      <h2>RESET PASSWORD</h2>
+
+      <div class="form-group">
+        <input type="email" placeholder="Enter Registered Email" [(ngModel)]="forgotObj.email" name="email">
+        <div class="error" *ngIf="errors.email">{{ errors.email }}</div>
+      </div>
+
+      <div class="form-group">
+        <input type="password" placeholder="Enter New Password" [(ngModel)]="forgotObj.newPassword" name="newPassword">
+        <div class="error" *ngIf="errors.newPassword">{{ errors.newPassword }}</div>
+      </div>
+
+      <div class="form-group">
+        <select [(ngModel)]="forgotObj.role" name="role">
+          <option value="student">Student</option>
+          <option value="teacher">Teacher</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+
+      <button type="button" (click)="resetPassword()">Reset Password</button>
+      <p (click)="toggleForm('login')">Back to <span class="highlighted">LOGIN</span></p>
+    </form>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2025 AcadZone. All rights reserved. | Designed with ❤️ by @AcadZone Team</p>
+  </footer>
+</div>

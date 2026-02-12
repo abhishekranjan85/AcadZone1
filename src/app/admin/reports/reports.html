@@ -1,0 +1,43 @@
+<div class="reports-container">
+  <h2>📊 Generate Reports</h2>
+
+  <div class="report-filters">
+    <label>Report Type:
+      <select [(ngModel)]="reportType">
+        <option value="">Select Type</option>
+        <option value="attendance">Attendance Report</option>
+        <option value="exam">Exam Results Report</option>
+        <option value="activity">Teacher Activity Report</option>
+      </select>
+    </label>
+
+    <label>Start Date:
+      <input type="date" [(ngModel)]="startDate">
+    </label>
+
+    <label>End Date:
+      <input type="date" [(ngModel)]="endDate">
+    </label>
+
+    <button (click)="generateReport()">Generate Report</button>
+  </div>
+
+  <table *ngIf="reports.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Details</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let report of reports">
+        <td>{{ report.id }}</td>
+        <td>{{ report.details }}</td>
+        <td>{{ report.date }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="reports.length === 0">No reports available for selected criteria.</p>
+</div>

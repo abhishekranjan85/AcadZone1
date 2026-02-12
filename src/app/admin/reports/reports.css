@@ -1,0 +1,26 @@
+.reports-container {
+  padding: 20px;
+}
+
+.report-filters {
+  margin-bottom: 20px;
+}
+
+.report-filters label {
+  margin-right: 15px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px;
+  border: 1px solid #ccc;
+  text-align: center;
+}
+
+th {
+  background: #f2f2f2;
+}

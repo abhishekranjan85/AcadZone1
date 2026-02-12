@@ -1,0 +1,48 @@
+<div class="manage-teachers-container">
+  <h2>👨‍🏫 Manage Teachers</h2>
+
+  <!-- Add Teacher Form -->
+  <div class="add-teacher-form">
+    <input type="text" placeholder="Name" [(ngModel)]="newTeacher.name" />
+    <input type="email" placeholder="Email" [(ngModel)]="newTeacher.email" />
+    <input type="text" placeholder="Subject" [(ngModel)]="newTeacher.subject" />
+    <button (click)="addTeacher()">Add Teacher</button>
+  </div>
+
+  <!-- Edit Teacher Form -->
+  <div *ngIf="editingTeacher" class="edit-teacher-form">
+    <h3>Edit Teacher</h3>
+    <input type="text" [(ngModel)]="editingTeacher.name" placeholder="Name" />
+    <input type="email" [(ngModel)]="editingTeacher.email" placeholder="Email" />
+    <input type="text" [(ngModel)]="editingTeacher.subject" placeholder="Subject" />
+    <button (click)="updateTeacher()">Update</button>
+    <button (click)="cancelEdit()">Cancel</button>
+  </div>
+
+  <!-- Teacher List -->
+  <table *ngIf="teachers.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Subject</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let teacher of teachers">
+        <td>{{ teacher.id }}</td>
+        <td>{{ teacher.name }}</td>
+        <td>{{ teacher.email }}</td>
+        <td>{{ teacher.subject }}</td>
+        <td>
+          <button (click)="editTeacher(teacher)">Edit</button>
+          <button (click)="deleteTeacher(teacher.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="teachers.length === 0">No teachers available.</p>
+</div>

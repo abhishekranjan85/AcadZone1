@@ -1,0 +1,28 @@
+<div class="elibrary-container">
+  <h2>📚 E-Library</h2>
+
+  <!-- Search Box -->
+  <div class="search-box">
+    <input type="text" [(ngModel)]="searchTerm" placeholder="Search books..." />
+    <button (click)="searchBooks()">🔍 Search</button>
+  </div>
+
+  <!-- Book List -->
+  <table *ngIf="filteredBooks.length > 0">
+    <thead>
+      <tr>
+        <th>Book Title</th>
+        <th>Uploaded By</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let book of filteredBooks">
+        <td>{{ book.title }}</td>
+        <td>{{ book.teacher }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- No books found -->
+  <p *ngIf="filteredBooks.length === 0" style="color: gray;">No books found</p>
+</div>

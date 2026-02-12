@@ -1,0 +1,29 @@
+<div class="manage-attendance-container">
+  <h2>📋 Manage Attendance</h2>
+
+  <!-- Date Picker -->
+  <label for="attendance-date">Select Date:</label>
+  <input type="date" id="attendance-date" [(ngModel)]="selectedDate" />
+
+  <!-- Attendance Table -->
+  <table *ngIf="students.length > 0">
+    <thead>
+      <tr>
+        <th>Roll No</th>
+        <th>Name</th>
+        <th>Present</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let student of students">
+        <td>{{ student.rollNo }}</td>
+        <td>{{ student.name }}</td>
+        <td>
+          <input type="checkbox" [(ngModel)]="student.present" />
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <button (click)="saveAttendance()">Save Attendance</button>
+</div>

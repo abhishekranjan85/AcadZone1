@@ -1,0 +1,24 @@
+<div class="monitoring-container">
+  <h2>📡 Monitoring Activity</h2>
+
+  <table *ngIf="logs.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>User</th>
+        <th>Action</th>
+        <th>Date & Time</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let log of logs">
+        <td>{{ log.id }}</td>
+        <td>{{ log.user }}</td>
+        <td>{{ log.action }}</td>
+        <td>{{ log.dateTime }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="logs.length === 0">No monitoring data available.</p>
+</div>

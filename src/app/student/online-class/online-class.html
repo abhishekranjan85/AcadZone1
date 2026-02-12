@@ -1,0 +1,39 @@
+<div class="online-class-container">
+  <h2>💻 Online Classes</h2>
+
+  <!-- Date Picker -->
+  <label for="class-date">Select Date:</label>
+  <input type="date" id="class-date" [(ngModel)]="selectedDate" (change)="onDateChange()" />
+
+  <!-- Search Box -->
+  <input
+    type="text"
+    placeholder="Search by subject or teacher..."
+    [(ngModel)]="searchQuery"
+    (input)="onSearch()"
+  />
+
+  <!-- Classes Table -->
+  <table *ngIf="filteredClasses.length > 0">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Day</th>
+        <th>Subject</th>
+        <th>Teacher</th>
+        <th>Join Link</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let cls of filteredClasses">
+        <td>{{ cls.date }}</td>
+        <td>{{ cls.day }}</td>
+        <td>{{ cls.subject }}</td>
+        <td>{{ cls.teacher }}</td>
+        <td><a [href]="cls.link" target="_blank">Join</a></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="filteredClasses.length === 0" style="color: gray;">No classes found for selected date/search.</p>
+</div>

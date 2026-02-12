@@ -1,0 +1,34 @@
+<div class="manage-class-container">
+  <h2>🏫 Manage Classes</h2>
+
+  <!-- Add Class -->
+  <div class="add-class-form">
+    <input type="text" placeholder="Class Name" [(ngModel)]="newClassName" />
+    <input type="text" placeholder="Teacher Name" [(ngModel)]="newTeacherName" />
+    <button (click)="addClass()">Add Class</button>
+  </div>
+
+  <!-- Class List -->
+  <table *ngIf="classes.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Class Name</th>
+        <th>Teacher</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let cls of classes">
+        <td>{{ cls.id }}</td>
+        <td>{{ cls.name }}</td>
+        <td>{{ cls.teacher }}</td>
+        <td>
+          <button (click)="deleteClass(cls.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="classes.length === 0">No classes found.</p>
+</div>

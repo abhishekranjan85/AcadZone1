@@ -1,0 +1,37 @@
+<div class="manage-exam-container">
+  <h2>📝 Manage Exams</h2>
+
+  <!-- Add Exam -->
+  <div class="add-exam-form">
+    <input type="text" placeholder="Subject" [(ngModel)]="newSubject" />
+    <input type="date" placeholder="Date" [(ngModel)]="newDate" />
+    <input type="text" placeholder="Duration (e.g., 2 hrs)" [(ngModel)]="newDuration" />
+    <button (click)="addExam()">Add Exam</button>
+  </div>
+
+  <!-- Exam List -->
+  <table *ngIf="exams.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Subject</th>
+        <th>Date</th>
+        <th>Duration</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let exam of exams">
+        <td>{{ exam.id }}</td>
+        <td>{{ exam.subject }}</td>
+        <td>{{ exam.date }}</td>
+        <td>{{ exam.duration }}</td>
+        <td>
+          <button (click)="deleteExam(exam.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="exams.length === 0">No exams found.</p>
+</div>
